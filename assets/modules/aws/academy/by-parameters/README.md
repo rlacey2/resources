@@ -1,4 +1,4 @@
-# Start-up and Recovery Lab: Launch and Teardown Scripts
+# Start-up and Recovery Lab: Launch and Cleanup Scripts
 
 These two scripts create and remove the EC2 instances for the **System Start-up and Recovery** lab:
 
@@ -121,7 +121,7 @@ If you launched with your own names, remove with the same names:
 ./cleanup-lab-ec2.sh --both --name web01 --helper-name fixer --sg lab-sg
 ```
 
-### What the teardown script does
+### What the cleanup script does
 
 1. **Lists** the instances and volumes it will delete, and asks you to type `yes` (unless you gave `-y`).
 2. **Terminates** the instances and waits until they are gone.
@@ -155,5 +155,5 @@ The worksheet's Setup step that sets the hostnames is already done by the script
 | `No default subnet found in us-east-1a` | Run again with `SUBNET_ID=subnet-...` set to a subnet in your VPC. |
 | `ssh: Permission denied (publickey)` | Use `labsuser.pem` from this session, with `chmod 400 labsuser.pem`, and the user `ec2-user`. |
 | `ssh` times out after Task 6 | srv01 has a new IP address after its stop and start; run the launch script again to print it. |
-| `Keeping Security Group ...: N network interface(s) still use it` | Another instance still uses the group. Remove that instance, then run the teardown again. |
-| `Volume ... is still attached to another instance` | Detach it in the EC2 console (**Volumes > Actions > Detach volume**), then run the teardown again. |
+| `Keeping Security Group ...: N network interface(s) still use it` | Another instance still uses the group. Remove that instance, then run the cleanup again. |
+| `Volume ... is still attached to another instance` | Detach it in the EC2 console (**Volumes > Actions > Detach volume**), then run the cleanup again. |
