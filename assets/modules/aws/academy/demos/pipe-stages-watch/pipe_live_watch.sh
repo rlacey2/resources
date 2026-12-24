@@ -19,7 +19,8 @@ echo "  COMMAND  the name of the stage"
 
 # Wait until terminal 1 writes the five PIDs and the pipe is alive.
 while true; do
-    read -r -a PIDS < pids.txt 2>/dev/null
+    PIDS=()
+    if [ -s pids.txt ]; then read -r -a PIDS < pids.txt; fi
     if [ "${#PIDS[@]}" -eq 5 ] && kill -0 "${PIDS[2]}" 2>/dev/null; then break; fi
     sleep 0.5
 done
