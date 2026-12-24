@@ -35,6 +35,19 @@ You do not need `sudo`, and there is nothing to install.
 
 Press `Enter` to move to each new step.
 
+## Do I need `chmod`?
+
+No, not if you type `bash` before the name of the script, as shown above. Bash then reads the file for you.
+
+If you want to run a script by its own name, give it execute permission first. You need to do this only once:
+
+```bash
+chmod +x pipe_demo_1_without_sort.sh pipe_demo_2_with_sort.sh
+./pipe_demo_1_without_sort.sh
+```
+
+The `./` means "in this folder". Without execute permission, the second command gives the message "Permission denied".
+
 ## What the scripts do
 
 Each script makes a small file called `app.log`. A line looks like this, and field 4 is the time:
@@ -107,6 +120,7 @@ At the end, version 2 sends the lines slowly, one each second. No counts appear 
 
 | Problem | What to do |
 |---|---|
+| "Permission denied" | Type `bash` before the name of the script, or use `chmod +x` as shown above. |
 | "No such file or directory" | Use `ls` to check that you are in the folder that holds the scripts. |
 | You see an error with `\r` in it | Windows has changed the line endings. Run `sed -i 's/\r$//' pipe_demo_*.sh` |
 

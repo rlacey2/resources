@@ -49,6 +49,19 @@ You do not need `sudo`.
 
 To stop early, press `Ctrl+C` in terminal 1.
 
+## Do I need `chmod`?
+
+No, not if you type `bash` before the name of the script, as shown above. Bash then reads the file for you.
+
+If you want to run a script by its own name, give it execute permission first. You need to do this only once:
+
+```bash
+chmod +x pipe_live_run.sh pipe_live_watch.sh
+./pipe_live_watch.sh
+```
+
+The `./` means "in this folder". Without execute permission, the second command gives the message "Permission denied".
+
 ## What happens, and when
 
 The clock starts when the pipe starts. Your times may differ a little.
@@ -118,6 +131,7 @@ Only the delay. After every 2,000 lines, `awk` keeps a core busy until the clock
 
 | Problem | What to do |
 |---|---|
+| "Permission denied" | Type `bash` before the name of the script, or use `chmod +x` as shown above. |
 | `top` does not open in terminal 2 | Check that both terminals use the same user, and that `pipe_live_run.sh` is running. |
 | There are no bars for the pipes | `python3` is not installed. The rest of the demo still works. |
 | The list says only "sleeping", with no reason | Your system hides this detail. Look at the bars for the pipes instead. |
